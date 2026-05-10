@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Día de la Madre! 🌸</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        :root {
+            --color-bg-start: #ffafbd;
+            --color-bg-end: #ffc3a0;
+            --color-envelope: #ffffff;
+            --color-flap: #fce7f3;
+            --color-text: #9d174d;
+            --color-accent: #f472b6;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(-45deg, #ffafbd, #ffc3a0, #ee9ca7, #ffdde1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            position: relative;
+            z-index: 5;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.15));
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: var(--color-envelope);
+            border-radius: 0 0 15px 15px;
+        }
+
+        /* Solapa */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 4;
+            border-top: 130px solid var(--color-flap);
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Cuerpo del sobre (lados) */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 3;
+            width: 0;
+            height: 0;
+            border-top: 110px solid transparent;
+            border-right: 160px solid var(--color-envelope);
+            border-bottom: 110px solid var(--color-envelope);
+            border-left: 160px solid var(--color-envelope);
+            border-radius: 0 0 15px 15px;
+        }
+
+        /* Papel de la carta */
+        .paper {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            width: 280px;
+            height: 190px;
+            background: white;
+            padding: 25px;
+            box-sizing: border-box;
+            text-align: center;
+            transition: all 0.8s ease;
+            z-index: 2;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .paper p {
+            font-size: 1.2rem;
+            color: var(--color-text);
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        /* Sello de Corazón */
+        .heart-seal {
+            position: absolute;
+            top: 110px;
+            left: 50%;
+            width: 45px;
+            height: 45px;
+            background: #ec4899;
+            z-index: 5;
+            transform: translate(-50%, -50%) rotate(45deg);
+            transition: all 0.4s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .heart-seal:before, .heart-seal:after {
+            content: "";
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            background: #ec4899;
+            border-radius: 50%;
+        }
+        .heart-seal:before { left: -22px; }
+        .heart-seal:after { top: -22px; }
+
+        /* Estado Abierto */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .paper {
+            transform: translateY(-150px);
+            z-index: 6;
+            height: 240px;
+        }
+
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(45deg) scale(0);
+        }
+
+        /* Pétalos y Corazones cayendo */
+        .flower {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hint {
+            margin-top: 30px;
+            color: white;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            background: rgba(0,0,0,0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>¡Feliz Día de la Madre! 🌸</h1>
+
+    <div class="container">
+        <div class="envelope-wrapper" onclick="openLetter(this)">
+            <div class="envelope"></div>
+            <div class="paper">
+                <p>Te quiero mucho mamá, aunque no te lo diga siempre. <br><br>
+                Gracias por ser la mejor mamá 💝💖💞</p>
+            </div>
+            <div class="heart-seal"></div>
+        </div>
+    </div>
+
+    <div class="hint">Toca el sobre para abrirlo ✨</div>
+
+    <script>
+        function openLetter(el) {
+            el.classList.toggle('open');
+            if(el.classList.contains('open')) {
+                launchConfetti();
+            }
+        }
+
+        // Crear pétalos de flores y corazones
+        function createFlower() {
+            const symbols = ['🌸', '✨', '💖', '🌹', '🌷'];
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            flower.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(flower);
+            
+            setTimeout(() => flower.remove(), 5000);
+        }
+
+        setInterval(createFlower, 300);
+
+        function launchConfetti() {
+            for(let i=0; i<30; i++) {
+                setTimeout(createFlower, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
+
